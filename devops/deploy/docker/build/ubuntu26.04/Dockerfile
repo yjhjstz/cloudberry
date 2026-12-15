@@ -115,7 +115,6 @@ RUN apt-get update && \
             libssl-dev \
             liburing-dev \
             libuv1-dev \
-            libxerces-c-dev \
             libxml2-dev \
             libyaml-dev \
             libzstd-dev \

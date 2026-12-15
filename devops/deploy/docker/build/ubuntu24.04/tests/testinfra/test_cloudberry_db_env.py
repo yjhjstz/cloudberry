@@ -49,7 +49,6 @@ def test_installed_packages(host):
         "libreadline-dev",
         "libssl-dev",
         "libuv1-dev",
-        "libxerces-c-dev",
         "libxml2-dev",
         "libyaml-dev",
         "libzstd-dev",
@@ -83,6 +82,7 @@ def test_xerces_c(host):
     """
     assert host.file("/usr/local/xerces-c/include/xercesc/util/XercesVersion.hpp").exists
     assert host.file("/usr/local/xerces-c/lib/libxerces-c-3.3.so").exists
+    assert not host.package("libxerces-c-dev").is_installed
 
 
 def test_user_gpadmin_exists(host):

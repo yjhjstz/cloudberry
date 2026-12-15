@@ -74,7 +74,7 @@
 #
 # Prerequisites:
 #   - System dependencies must be installed:
-#     * xerces-c development files
+#     * Xerces-C 3.3 installed in /usr/local/xerces-c
 #     * OpenSSL development files
 #     * Python development files
 #     * Perl development files
@@ -126,10 +126,13 @@ execute_cmd sudo rm -rf ${BUILD_DESTINATION} || exit 2
 execute_cmd sudo chmod a+w /usr/local || exit 2
 execute_cmd sudo mkdir -p ${BUILD_DESTINATION}/lib || exit 2
 # Xerces-C is built from source into /usr/local/xerces-c by the build
-# images and shipped in ${BUILD_DESTINATION}/lib.  Copy it whenever it is
+# images and shipped in ${BUILD_DESTINATION}/lib, so that packages do not
+# depend on the distribution's older Xerces-C, which has known CVEs.  It
+# is required on the platforms we package for, and copied whenever it is
 # there: --with-includes below picks up its headers, so linking against
 # any other Xerces-C would fail.
 if [[ ("$OS_ID" == "rocky" && "$OS_VERSION" =~ ^(8|9|10)) ||
+      ("$OS_ID" == "ubuntu" && "$OS_VERSION" =~ ^(22\.04|24\.04|26\.04)$) ||
       -f /usr/local/xerces-c/lib/libxerces-c-3.3.so ]]; then
     execute_cmd sudo cp /usr/local/xerces-c/lib/libxerces-c.so \
                 /usr/local/xerces-c/lib/libxerces-c-3.3.so \
